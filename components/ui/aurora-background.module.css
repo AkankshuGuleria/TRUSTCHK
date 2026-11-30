@@ -1,0 +1,10 @@
+.aurora { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.wash { position:absolute; inset:-12%; opacity:.36; background:radial-gradient(ellipse at top left,#38bdf8,transparent 60%),radial-gradient(ellipse at 88% 42%,#fb7185,transparent 60%),radial-gradient(ellipse at 75% 108%,#a3e635,transparent 48%); filter:blur(48px); }
+.light { position:absolute; width:clamp(25rem,65vw,60rem); aspect-ratio:1; top:-20%; left:-20%; background:radial-gradient(closest-side,#ff00b631,transparent); animation:rise .8s ease-in-out .2s backwards, drift 16s ease-in-out 1s infinite alternate; }
+.light:last-child { left:auto; right:-16%; top:-6%; animation-delay:.5s,1.3s; animation-direction:normal,alternate-reverse; }
+.aurora[data-paused=true] .light { animation-play-state:paused; }
+.animation { width:min(250px,58vw); aspect-ratio:280/200; margin:0 auto; }
+@keyframes rise { from { opacity:0; translate:0 40px; } }
+@keyframes drift { to { transform:translate(9%,12%) scale(1.13); } }
+@media(prefers-reduced-motion:reduce) { .light { animation:none; } }
+.field { position:absolute; inset:0; width:100%; height:100%; }

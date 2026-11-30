@@ -1,0 +1,12 @@
+.curtain { position:fixed; inset:0; z-index:999; display:grid; place-content:center; justify-items:center; gap:2rem; background:#10181e; color:#e6e8df; font:500 .85rem var(--font-geist-mono),monospace; transition:opacity .22s,visibility .22s; }
+.curtain[data-visible=false] { opacity:0; visibility:hidden; pointer-events:none; }
+.stack { position:relative; width:72px; height:75px; perspective:480px; }
+.stack i { position:absolute; inset:8px 3px; border:1px solid #b6c6c1; background:#52605e; transform:rotateX(58deg) rotateZ(-36deg); animation:lift 1.2s ease-in-out infinite alternate; }
+.stack i:nth-child(2) { top:0; bottom:16px; background:#91a09a; animation-delay:-.3s; }
+.stack i:last-child { top:-8px; bottom:24px; background:#eed8ae; animation-delay:-.6s; }
+@keyframes lift { to { transform:translateY(-12px) rotateX(52deg) rotateZ(-28deg); } }
+.curtain[data-visible=false] i { animation-play-state:paused; }
+@media(prefers-reduced-motion:reduce) { .stack i {animation:none} .curtain {transition:none} }
+/* Release the server-rendered curtain even if the client bundle never starts. */
+.curtain[data-hydrated=false] { animation:bootFallback 0s 4s forwards; }
+@keyframes bootFallback { to { visibility:hidden; opacity:0; pointer-events:none; } }

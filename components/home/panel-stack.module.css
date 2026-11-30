@@ -1,0 +1,5 @@
+.stack { position:relative; isolation:isolate; overflow:clip; color:#f4f3ef; background:radial-gradient(ellipse at 10% 24%,#425463,transparent 55%),#202938; padding-bottom:clamp(.75rem,2vw,2rem); }
+.stack > section { position:relative; isolation:isolate; overflow:clip; transform:translateY(var(--panel-offset,0px)) scale(var(--panel-scale,1)); transform-origin:50% var(--panel-origin,50%); }
+.stack > section + section { margin:clamp(.65rem,1.5vw,1.5rem) clamp(.55rem,1.4vw,1.4rem) 0; border-radius:clamp(20px,3.2vw,48px); border:1px solid #ffffff55; box-shadow:inset 1px 2px 2px #ffffff60,inset -2px -5px 8px #101b292b,0 -9px 36px #0d16283b; scroll-margin-top:4rem; }
+.stack > section:first-child { border-radius:0 0 clamp(20px,3.2vw,48px) clamp(20px,3.2vw,48px); }
+@media print { .stack > section { transform:none; } }

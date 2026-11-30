@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files: never commit secrets
+.env
+.env.*
+!.env.example
+
+# logs and OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage/
+
+# local agent tooling
+.kilo/
+.kilocode/
+.codex/
+.vercel
+
+# Local development and report artifacts
+.claude/
+.venv/
+report_qa/
+TrustCheck_Project_Report.docx
