@@ -40,7 +40,6 @@ function InteractiveWash({ paused }: { paused: boolean }) {
     }
     function animate(now: number) {
       frame = requestAnimationFrame(animate);
-      if (last && now-last < 32) return;
       const dt = last ? Math.min((now-last)/1000, 0.1) : 0;
       last = now;
       phase.current += dt * (reduced.matches ? 0.17 : 0.34);

@@ -122,7 +122,7 @@ export function ReportWizard() {
             : "Sample mode: your report was validated but not stored, because no database is connected."}
         </p>
         <div className="mt-8 flex justify-center gap-3">
-          <Link href="/scams" className="rounded-full bg-white/10 px-5 py-2.5 text-sm text-fg hover:bg-white/15">
+          <Link href="/scams" className="tc-action tc-secondary px-5 py-2.5 text-sm">
             View scam database
           </Link>
           <button
@@ -132,7 +132,7 @@ export function ReportWizard() {
               setStep(0);
               setDone(null);
             }}
-            className="rounded-full px-5 py-2.5 text-sm text-fg-muted hover:text-fg"
+            className="tc-action tc-quiet px-5 py-2.5 text-sm"
           >
             Report another
           </button>

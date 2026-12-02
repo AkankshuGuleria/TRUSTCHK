@@ -44,7 +44,7 @@ export function ScanTerminal({ paused, toggle }: { paused: boolean; toggle: () =
   }} onPointerLeave={event => { event.currentTarget.style.removeProperty("--yaw"); event.currentTarget.style.removeProperty("--pitch"); }}>
     <div className={styles.machine}><figure ref={frame} className={styles.shell} aria-label="Animated demonstration of a TrustCheck scan">
     <figcaption className={styles.title}><Terminal size={16} aria-hidden="true" />trustcheck / demo
-      <button type="button" aria-label={paused ? "Play animation" : "Pause animation"} onClick={toggle}>
+      <button className="tc-action tc-icon" type="button" aria-label={paused ? "Play animation" : "Pause animation"} onClick={toggle}>
         {paused ? <Play size={15}/> : <Pause size={15}/>}
       </button>
     </figcaption>

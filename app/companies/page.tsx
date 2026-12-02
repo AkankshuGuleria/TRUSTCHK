@@ -58,7 +58,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: SP
             className="h-11 min-w-0 flex-1 bg-transparent text-fg placeholder:text-fg-dim focus:outline-none"
           />
           {status ? <input type="hidden" name="status" value={status} /> : null}
-          <button type="submit" className="h-11 rounded-full bg-white/10 px-5 text-sm font-medium text-fg transition-colors hover:bg-white/15">
+          <button type="submit" className="tc-action tc-secondary h-11 px-5 text-sm">
             Search
           </button>
         </form>
@@ -102,7 +102,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: SP
             <SearchX className="mx-auto size-8 text-fg-dim" aria-hidden />
             <p className="mt-3 font-medium text-fg">No companies found</p>
             <p className="mt-1 text-sm text-fg-dim">No profile does not mean a company is fake. Run a check for a live analysis.</p>
-            <Link href="/verify?category=company" className="mt-5 inline-flex rounded-full bg-white/10 px-5 py-2.5 text-sm text-fg hover:bg-white/15">
+            <Link href="/verify?category=company" className="tc-action tc-secondary mt-5 inline-flex px-5 py-2.5 text-sm">
               Run a company check
             </Link>
           </div>

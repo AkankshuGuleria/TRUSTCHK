@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { BriefcaseBusiness, GraduationCap, Mail, Package } from "lucide-react";
 import styles from "./evidence-scene.module.css";
 
@@ -20,37 +17,9 @@ const examples = [
 ];
 
 export function EvidenceScene() {
-  const grid = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const cards = Array.from(grid.current!.children) as HTMLElement[];
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    const draw = () => {
-      frame = 0;
-      const height = window.innerHeight;
-      const positions = cards.map(card => card.getBoundingClientRect().top);
-      cards.forEach((card, index) => {
-        const entry = Math.min(1, Math.max(0, (positions[index] - height * .32) / (height * .65)));
-        const angle = reduced.matches ? 3 : 18;
-        card.style.setProperty("--pitch", entry * angle + "deg");
-        card.style.setProperty("--yaw", entry * angle * (index % 2 ? -.55 : .55) + "deg");
-      });
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
-    draw();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    reduced.addEventListener("change", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      reduced.removeEventListener("change", schedule);
-    };
-  }, []);
   return <section className={styles.collection} aria-labelledby="examples-title">
     <h3 id="examples-title">Four fictional offers and messages</h3>
-    <div className={styles.grid} ref={grid}>
+    <div className={styles.grid}>
       {examples.map(({ title, kind, icon: Icon, excerpt, flag, advice }) => (
         <div className={styles.stage} key={title}>
           <article className={styles.card}>

@@ -100,7 +100,7 @@ export function AssistantChat() {
         <button
           type="button"
           onClick={() => setMessages([WELCOME])}
-          className="grid size-10 place-items-center rounded-full text-fg-muted hover:bg-white/5 hover:text-fg"
+          className="tc-action tc-icon grid size-11 place-items-center"
           aria-label="Start a new conversation"
         >
           <RotateCcw className="size-4" />
@@ -159,7 +159,7 @@ export function AssistantChat() {
         {messages.length === 1 ? (
           <div className="grid gap-2 pt-2 sm:grid-cols-2">
             {SUGGESTIONS.map((s) => (
-              <button key={s} type="button" onClick={() => void send(s)} className="rounded-2xl bg-white/[0.03] p-4 text-left text-sm text-fg-muted ring-1 ring-white/[0.07] transition-colors hover:bg-white/[0.07] hover:text-fg">
+              <button key={s} type="button" onClick={() => void send(s)} className="tc-action tc-secondary p-4 text-left text-sm">
                 {s}
               </button>
             ))}
@@ -186,7 +186,7 @@ export function AssistantChat() {
           <button
             type="submit"
             disabled={!input.trim() || sending}
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-tri-mix text-ink-950 shadow-clay-sm transition-transform active:scale-95 disabled:opacity-40"
+            className="tc-action tc-primary grid size-11 shrink-0 place-items-center"
             aria-label="Send message"
           >
             <ArrowUp className="size-5" />

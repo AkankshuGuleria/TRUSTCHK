@@ -93,12 +93,7 @@ export function CommunityFeed({
             type="button"
             aria-pressed={tab === item.value}
             onClick={() => setTab(item.value)}
-            className={cn(
-              "min-h-11 rounded-full px-4 text-sm transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5",
-              tab === item.value
-                ? "bg-mint text-ink-950"
-                : "bg-white/[0.04] text-fg-muted ring-1 ring-white/10 hover:bg-white/[0.08] hover:text-fg",
-            )}
+            className="tc-action tc-filter min-h-11 px-4 text-sm"
           >
             {item.label}
           </button>

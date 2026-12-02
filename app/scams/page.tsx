@@ -62,7 +62,7 @@ export default async function ScamsPage({ searchParams }: { searchParams: SP }) 
               className="h-11 min-w-0 flex-1 bg-transparent text-fg placeholder:text-fg-dim focus:outline-none"
             />
             {type ? <input type="hidden" name="type" value={type} /> : null}
-            <button type="submit" className="h-11 rounded-full bg-white/10 px-5 text-sm font-medium text-fg hover:bg-white/15">
+            <button type="submit" className="tc-action tc-secondary h-11 px-5 text-sm">
               Search
             </button>
           </form>

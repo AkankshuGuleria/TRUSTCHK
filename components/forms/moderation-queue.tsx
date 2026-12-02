@@ -64,7 +64,7 @@ export function ModerationQueue({ initial, endpoint = "/api/reports" }: { initia
                   type="button"
                   disabled={busy === r.id}
                   onClick={() => decide(r.id, "approved")}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-mint/15 px-4 py-2 text-sm font-medium text-mint ring-1 ring-mint/30 hover:bg-mint/25 disabled:opacity-50"
+                  className="tc-action tc-secondary inline-flex items-center gap-2 px-4 py-2 text-sm"
                 >
                   <Check className="size-4" aria-hidden /> Approve
                 </button>
@@ -72,7 +72,7 @@ export function ModerationQueue({ initial, endpoint = "/api/reports" }: { initia
                   type="button"
                   disabled={busy === r.id}
                   onClick={() => decide(r.id, "rejected")}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-risk-high/10 px-4 py-2 text-sm font-medium text-risk-high ring-1 ring-risk-high/25 hover:bg-risk-high/20 disabled:opacity-50"
+                  className="tc-action tc-danger inline-flex items-center gap-2 px-4 py-2 text-sm"
                 >
                   <X className="size-4" aria-hidden /> Reject
                 </button>

@@ -7,7 +7,8 @@ const UserSchema = new Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 80 },
     email: { type: String, required: true, unique: true, trim: true, lowercase: true, maxlength: 254 },
-    passwordHash: { type: String, required: true, select: false },
+    passwordHash: { type: String, select: false },
+    googleSubject: { type: String, unique: true, sparse: true },
     role: { type: String, enum: USER_ROLES, default: "user", index: true },
     isBanned: { type: Boolean, default: false },
   },

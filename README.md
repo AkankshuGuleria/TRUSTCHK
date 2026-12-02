@@ -26,6 +26,8 @@ npm run dev
 ## Deploy (Vercel)
 Set `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `NEXT_PUBLIC_APP_URL` and optionally `MONGODB_URI` / `LLM_*`. Never commit `.env*` files (already gitignored).
 
+For Google login, connect MongoDB and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from a Google Cloud OAuth client of type **Web application**. Set `NEXTAUTH_URL` to the origin you open in the browser. Register that exact origin followed by `/api/auth/callback/google` as an authorized redirect URI in Google Cloud, then restart the app. For the local preview on port 3021, use `http://127.0.0.1:3021/api/auth/callback/google`.
+
 ## Public evidence research
 Set `BRAVE_SEARCH_API_KEY` on the server to enable four bounded public searches: company website, independent web, Reddit and LinkedIn. Restart after changing environment variables. Provider reference: https://api-dashboard.search.brave.com/api-reference/web/search/get
 

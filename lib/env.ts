@@ -19,6 +19,10 @@ export function isLlmConfigured(): boolean {
   return real(process.env.LLM_API_KEY) && real(process.env.LLM_PROVIDER);
 }
 
+export function isGoogleLoginConfigured(): boolean {
+  return isDbConfigured() && real(process.env.GOOGLE_CLIENT_ID) && real(process.env.GOOGLE_CLIENT_SECRET);
+}
+
 export function dbName(): string {
   return process.env.MONGODB_DB_NAME?.trim() || "trustcheck";
 }

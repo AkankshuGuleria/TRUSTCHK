@@ -256,7 +256,6 @@ export function AnimatedAsciiLaptop() {
     let dpr = 1;
     let scene = makeScene(1, 1, false);
     let frameId = 0;
-    let lastFrame = 0;
     let startTime: number | null = null;
     let inView = true;
 
@@ -331,11 +330,6 @@ export function AnimatedAsciiLaptop() {
     function draw(timestamp: number) {
       if (!canvas || !width || !height || !context || !inView || document.hidden) return;
       if (startTime === null) startTime = timestamp;
-      if (!reduceMotion && timestamp - lastFrame < 1000 / 24) {
-        frameId = requestAnimationFrame(draw);
-        return;
-      }
-      lastFrame = timestamp;
 
       const elapsed = reduceMotion ? 0 : timestamp - startTime;
       const { stage, since } = reduceMotion

@@ -35,12 +35,25 @@ export default function OverviewPage() {
   const film = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const video = film.current!;
+    let visible = false;
     const sync = () => {
-      if (paused || media.matches) film.current?.pause();
-      else film.current?.play().catch(() => {});
+      if (paused || media.matches || !visible || document.hidden) video.pause();
+      else video.play().catch(() => {});
     };
-    sync(); media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    media.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+      video.pause();
+    };
   }, [paused]);
   return (
     <PanelStack>
@@ -60,10 +73,10 @@ export default function OverviewPage() {
               Check a message, job offer or scholarship before you send money or share your details.
             </p>
             <div className={styles.heroActions}>
-              <Link className={styles.primaryButton} href="/verify">
+              <Link className="tc-action tc-primary tc-hero-action" href="/verify">
                 Run a check <ArrowUpRight size={19} aria-hidden="true" />
               </Link>
-              <a className={styles.textButton} href="#how-it-works">
+              <a className="tc-action tc-secondary tc-hero-action" href="#how-it-works">
                 See how it works <ArrowDown size={17} aria-hidden="true" />
               </a>
             </div>
@@ -136,9 +149,9 @@ export default function OverviewPage() {
           <Reveal><AuroraAnimation paused={paused} /></Reveal>
           <Reveal delay={0.18}><h2 id="closing-title">The next move is yours.<br /><em>Make it informed.</em></h2></Reveal>
           <Reveal delay={0.32} className={styles.closingActions}>
-            <Link className={styles.primaryButton} href="/verify">Run a check <ArrowRight size={19} aria-hidden="true" /></Link>
-            <Link className={styles.textButton} href="/community">Talk with the community <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            <button className={styles.motionButton} aria-label={paused ? "Play aurora animation" : "Pause aurora animation"} onClick={() => setPaused(!paused)}>{paused ? <Play size={16} /> : <Pause size={16} />}</button>
+            <Link className="tc-action tc-primary tc-hero-action" href="/verify">Run a check <ArrowRight size={19} aria-hidden="true" /></Link>
+            <Link className="tc-action tc-secondary tc-hero-action" href="/community">Talk with the community <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <button className={`tc-action tc-icon ${styles.motionButton}`} aria-label={paused ? "Play aurora animation" : "Pause aurora animation"} onClick={() => setPaused(!paused)}>{paused ? <Play size={16} /> : <Pause size={16} />}</button>
           </Reveal>
         </div>
       </section>

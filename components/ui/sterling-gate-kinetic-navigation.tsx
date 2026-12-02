@@ -40,9 +40,10 @@ export function KineticNavigation({ items, brand, actions }: {
         ease: CustomEase.create("kineticMenu", "0.65,0.01,0.05,0.99"),
       }, onReverseComplete: () => element.close() })
         .from("[data-scrim]", { opacity: 0, duration: 0.45 }, 0)
-        .from("[data-layer]", { xPercent: 101, duration: 0.575, stagger: 0.12 }, 0)
-        .from("[data-link]", { yPercent: 140, rotation: 10, duration: 0.52, stagger: 0.05 }, 0.35)
-        .from("[data-fade]", { opacity: 0, y: 14, duration: 0.4 }, 0.52);
+        .from("[data-layer]", { scaleY: 0, transformOrigin: "center top", duration: 1.05, stagger: 0.08, ease: "power2.inOut" }, 0)
+        .from("[data-content]", { clipPath: "inset(0 0 100% 0)", duration: 1.05, ease: "power2.inOut" }, 0.16)
+        .from("[data-link]", { y: -18, opacity: 0, duration: 0.48, stagger: 0.10, ease: "power2.out" }, 0.50)
+        .from("[data-fade]", { opacity: 0, duration: 0.42 }, 0.78);
     }, element);
     return () => { context.revert(); };
   }, []);
@@ -58,7 +59,7 @@ export function KineticNavigation({ items, brand, actions }: {
       else animation.timeScale(1).play();
     } else if (element.open) {
       if (reduced || animation.progress() === 0) element.close();
-      else animation.timeScale(1.65).reverse();
+      else animation.timeScale(2.6).reverse();
     }
   }, [open]);
 
@@ -78,7 +79,7 @@ export function KineticNavigation({ items, brand, actions }: {
     <header className={`merged-header fixed inset-x-0 top-0 z-header ${scrolled ? "merged-header-scrolled" : ""}`}>
       <div className={styles.bar}>{brand}<div className={styles.tools}>
         <div className={styles.desktopActions}>{actions}</div>
-        <button ref={trigger} className={styles.toggle} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open}
+        <button ref={trigger} className={`tc-action tc-quiet ${styles.toggle}`} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open}
           aria-controls="kinetic-menu" onClick={() => setOpen(true)}>{toggleContents(false)}</button>
       </div></div>
     </header>
@@ -145,8 +146,8 @@ export function KineticNavigation({ items, brand, actions }: {
                   <line className="shape-element" x1="200" y1="0" x2="400" y2="200" stroke="rgba(236,72,153,0.1)" strokeWidth="20" />
                 </svg>
         </div>
-        <div className={styles.content}>
-          <button className={styles.toggle} aria-label="Close menu" onClick={() => setOpen(false)}>{toggleContents(open)}</button>
+        <div className={styles.content} data-content>
+          <button className={`tc-action tc-quiet ${styles.toggle}`} aria-label="Close menu" onClick={() => setOpen(false)}>{toggleContents(open)}</button>
           <nav aria-label="Primary">
             <ul>{[{ href: "/", label: "Home" }, ...items].map((item, index) => (
               <li key={item.href}><Link href={item.href} data-link aria-current={pathname === item.href ? "page" : undefined}

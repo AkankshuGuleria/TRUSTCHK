@@ -6,15 +6,12 @@
 .heroShade { z-index:-1; background:linear-gradient(90deg,#070d1df2 0%,#081127ce 43%,#07112974 75%),linear-gradient(0deg,#070d1d 0%,transparent 27%,#070d1d50 100%); }
 .heroContent { min-height:100svh; max-width:1500px; margin:auto; padding:clamp(8rem,13vw,13rem) clamp(1.3rem,5vw,6rem) 8rem; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); align-items:center; gap:clamp(2rem,5vw,7rem); }
 .heroCopy { position:relative; z-index:2; max-width:800px; }
+
 .overline,.sectionLabel { color:#ffb38a; font:600 .72rem/1.5 var(--font-geist-mono),monospace; letter-spacing:.15em; text-transform:uppercase; }
 .hero h1 { margin:1.3rem 0 1.6rem; max-width:9ch; font-size:clamp(4.2rem,8.7vw,9.5rem); line-height:.9; letter-spacing:-.067em; font-weight:700; }
 .hero h1 em,.closing h2 em { display:block; color:#9ebaff; font-style:normal; }
 .lede { max-width:54ch; color:#ccd3e2; font-size:clamp(1.05rem,1.55vw,1.3rem); line-height:1.7; }
 .heroActions,.closingActions { display:flex; flex-wrap:wrap; align-items:center; gap:1.5rem; margin-top:2.5rem; }
-.primaryButton { display:inline-flex; align-items:center; justify-content:center; gap:2rem; min-height:3.65rem; padding:.85rem 1.5rem; background:#ffad78; color:#141522; font-weight:750; border-radius:3px; transition:background .2s,transform .3s; }
-.primaryButton:hover { background:#ffc39d; transform:translateY(-3px); }
-.textButton { display:inline-flex; align-items:center; gap:.7rem; color:#e4e8f3; font-size:.94rem; font-weight:600; text-decoration:underline; text-decoration-color:#8793aa; text-underline-offset:.45rem; }
-.textButton:hover { color:#ffbe93; }
 .specimen { position:relative; width:min(100%,540px); margin:2rem 0 0 auto; background:#111c35ec; border:1px solid #8292b04d; box-shadow:0 35px 90px #0009,0 0 80px #3c69db28; transform:perspective(1100px) rotateY(-9deg) rotateX(4deg); animation:specimenFloat 8s ease-in-out infinite; }
 .specimen:before { content:""; position:absolute; inset:-14px; z-index:-1; border:1px solid #9db7ff26; pointer-events:none; }
 .specimenTop { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:1rem 1.25rem; border-bottom:1px solid #8ba0c332; color:#aab9da; font:500 .61rem var(--font-geist-mono),monospace; letter-spacing:.06em; }
@@ -81,7 +78,7 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .specimen { animation:none; }
-  .primaryButton,.serviceLink { transition:none; }
+  .serviceLink { transition:none; }
   .video { display:none; }
   .videoWrap { background:#101d3f url('/media/trustcheck-hero-poster.webp') center/cover; }
 }
@@ -124,7 +121,7 @@
 .method { padding-block:clamp(4rem,8vw,8rem); background:linear-gradient(145deg,#dce7ed,#d7dbea 60%,#cdd7df); color:#17223c; }
 .method h2 { margin:0; max-width:15ch; font-size:clamp(2.6rem,5.4vw,6rem); letter-spacing:-.055em; line-height:1.02; }
 .method .storySteps,.services .serviceGroups { border:0; gap:clamp(.85rem,1.8vw,2rem); }
-.method .storyStep,.services .serviceGroup,.closing .closingContent { border:1px solid #ffffff80; border-radius:26px; backdrop-filter:blur(14px); }
+.method .storyStep,.services .serviceGroup,.closing .closingContent { border:1px solid #ffffff80; border-radius:26px; }
 .method .storyStep { padding:clamp(1.25rem,2.6vw,2.5rem); background:linear-gradient(135deg,#ffffffa6,#edf2fc66); box-shadow:inset 2px 3px 5px #fffc,inset -3px -5px 9px #a1afbf44,6px 10px 24px #36445917; }
 .services { background:radial-gradient(ellipse at top left,#314860,transparent 65%),#17222f; }
 .services .serviceGroup { padding:clamp(1.2rem,2.4vw,2.4rem); background:linear-gradient(135deg,#b3d7ef22,#c5c6ed0e); border-color:#c4d5e944; box-shadow:inset 1px 2px 3px #d3ecff30,inset -3px -5px 10px #09162155,4px 8px 22px #07122138; }

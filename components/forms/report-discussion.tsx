@@ -35,9 +35,9 @@ export function ReportDiscussion({ id }: { id: string }) {
   return <section className="mt-8 border-t border-white/15 pt-6" aria-labelledby="discussion-heading">
     <div className="flex flex-wrap items-center justify-between gap-4"><h2 id="discussion-heading" className="text-2xl font-semibold">Discussion</h2>
       <div className="flex items-center gap-3" aria-label="Report usefulness votes">
-        <button className="discussion-vote" aria-label="Upvote useful report" aria-pressed={data?.vote === 1} disabled={busy || status !== "authenticated" || !data} onClick={() => send({ action: "vote", value: data?.vote === 1 ? 0 : 1 })}><ArrowUp size={18} /></button>
+        <button className="tc-action tc-filter grid size-11 place-items-center" aria-label="Upvote useful report" aria-pressed={data?.vote === 1} disabled={busy || status !== "authenticated" || !data} onClick={() => send({ action: "vote", value: data?.vote === 1 ? 0 : 1 })}><ArrowUp size={18} /></button>
         <span aria-live="polite">{data?.score ?? "—"}</span>
-        <button className="discussion-vote" aria-label="Downvote report" aria-pressed={data?.vote === -1} disabled={busy || status !== "authenticated" || !data} onClick={() => send({ action: "vote", value: data?.vote === -1 ? 0 : -1 })}><ArrowDown size={18} /></button>
+        <button className="tc-action tc-filter grid size-11 place-items-center" aria-label="Downvote report" aria-pressed={data?.vote === -1} disabled={busy || status !== "authenticated" || !data} onClick={() => send({ action: "vote", value: data?.vote === -1 ? 0 : -1 })}><ArrowDown size={18} /></button>
       </div></div>
     <p className="mt-2 text-sm text-fg-muted">Votes reflect usefulness, not whether an allegation is true. Comments are reviewed before publication.</p>
     {error && <p role="alert" className="mt-4 text-risk-high">{error} <button className="underline" onClick={() => { setError(""); refresh().catch(e => setError(e.message)); }}>Retry</button></p>}
